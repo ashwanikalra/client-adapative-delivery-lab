@@ -4,7 +4,7 @@
 **Assessment date:** 2026-11-29
 **Recorded classification:** Moderate digital-channel enhancement
 **Recorded status:** Accepted for requirements elaboration
-**Accountable business/product owner:** Maya Shah, Senior Product Manager, Everyday Banking (confirmed after the original assessment; see OC)
+**Accountable business/product owner:** Maya Shah, Senior Product Manager, Everyday Banking (confirmed after the original assessment, see OC; now recorded in CR)
 **Audience:** Delivery lead, product/business owner, business analyst, intake team
 
 ## Sources
@@ -36,7 +36,7 @@ The labels below show what each statement rests on:
 
 This matches the Client Delivery Lead's current position (CC, OC).
 
-> **Update:** The original assessment concluded "ready for requirements elaboration, subject to confirmation of the accountable business/product owner before elaboration begins." The Client Delivery Lead has since confirmed Maya Shah as the accountable business/product owner (OC), which closes that condition. Criteria 5 and 10 and question Q1 have been updated. The original position is superseded.
+> **Update:** The original assessment concluded "ready for requirements elaboration, subject to confirmation of the accountable business/product owner before elaboration begins." The Client Delivery Lead has since confirmed Maya Shah as the accountable business/product owner (OC), which closes that condition. Criteria 5 and 10 and question Q1 have been updated. The original position is superseded. With client authorization, the intake record has since been updated to name her as business owner, which resolves SF-4.
 
 The IRS readiness test asks two questions:
 
@@ -60,7 +60,7 @@ No observation in this assessment blocks entry into elaboration.
 | 2 | Expected outcome is stated | Met | CR: "Allow more customers to complete an eligible debit-card replacement request through digital banking without requiring assisted servicing." |
 | 3 | Scope bounded enough to begin analysis | Met | Capability: replacement of existing debit cards. Population: existing personal-banking customers. Channel: authenticated digital banking. What counts as "eligible" or "appropriate" is **unresolved** (CR open items), which is expected at intake. |
 | 4 | Known exclusions recorded | Met | CR: new-card applications and credit-card replacement are out of scope. "Other exclusions have not yet been determined" is **unresolved** and correctly left unknown. |
-| 5 | Business ownership is clear | Met | OC: Maya Shah, Senior Product Manager, Everyday Banking, is the accountable business/product owner, responsible for requirements and scope decisions. *Originally "Needs confirmation, potentially blocking": the CR records only the owning function, Everyday Banking Product (see SF-4).* |
+| 5 | Business ownership is clear | Met | CR: business owner is Maya Shah, Senior Product Manager, Everyday Banking. OC: she is accountable for requirements and scope decisions. *Originally "Needs confirmation, potentially blocking": at that time the CR recorded only the owning function, Everyday Banking Product (see SF-4).* |
 | 6 | Known dependencies and constraints recorded | Met, with note | Dependency: "Existing debit-card servicing capability." Additional dependencies are **unresolved**. Constraints: the CR says "To be validated during requirements elaboration." Whether any material assumptions or constraints exist has not yet been established (see Q4). |
 | 7 | Material unknowns are visible | Met | CR open items: eligibility, supported replacement scenarios, customer journey, exception handling and detailed servicing behaviour have "not yet been defined." |
 | 8 | Priority and desired timing sufficiently understood | Met | Priority: Medium. Timing: "Targeted for a future digital-banking release," with no committed date. The product area has accepted the work (CR status). |
@@ -83,14 +83,14 @@ Revisit the classification if elaboration or subsequent assessment reveals mater
 
 ### 4.1 Standards-based findings
 
-These are places where the intake record does not fully match the Change / Request Record Standard (TPL). **None blocks entry into elaboration.**
+These are places where the intake record did not fully match the Change / Request Record Standard (TPL). SF-1 to SF-3 remain open; SF-4 is resolved. **None blocks entry into elaboration.**
 
 | ID | Finding | Standard | Impact | Required action |
 |---|---|---|---|---|
 | SF-1 | **Business rationale** is not recorded. | TPL: required. "Why the organization should make the change." | Not blocking. The missing rationale does not prevent requirements discovery from beginning. | The requestor or business owner supplies the business rationale, and the intake record is updated. Downstream elaboration work should not substitute for correcting the intake record (DP, Q2). |
 | SF-2 | **Date raised** is not present in the record. | TPL: required, system-captured. | Not blocking. It may exist in the intake system and simply be missing from this record. | Intake team to confirm from the system of record. |
 | SF-3 | **Intake decision** is not recorded as a field. "Current status: Accepted for requirements elaboration" conveys the decision. | TPL: required. "Accepted, deferred, rejected, or returned for additional information." | Not blocking. The decision is clear from the status. | Intake team may want to record it in the standard field. |
-| SF-4 | **Business owner** in the intake record names the owning function (Everyday Banking Product), not the accountable owner now confirmed (OC). | TPL: required. "Accountable business/product owner." | Not blocking. The confirmation is recorded in OC. | Intake team updates the intake record's Business owner field to name Maya Shah, so the authoritative record carries it rather than only this assessment (DP). |
+| SF-4 | **Business owner** in the intake record named only the owning function (Everyday Banking Product), not the accountable owner confirmed in OC. | TPL: required. "Accountable business/product owner." | Not blocking. | **Resolved:** with client authorization, the intake record now names Maya Shah as business owner (CR). OC is kept as supporting evidence. |
 
 ### 4.2 Artifact inconsistencies
 
@@ -147,6 +147,6 @@ Q1 was an entry condition and has been **resolved**. The other questions do not 
 - Entry condition (accountable owner, Q1): **closed**. Maya Shah confirmed (OC).
 - Unresolved items UR-1 to UR-9
 - Clarification questions Q2 to Q4
-- Template findings SF-1 to SF-4. SF-1 and SF-4 need the intake record itself to be updated.
+- Template findings SF-1 to SF-3. SF-1 needs the intake record itself to be updated. (SF-4 is resolved.)
 - Standard architecture and control-applicability assessments expected for a Moderate classification (CCM)
 - Revisit the classification if elaboration or subsequent assessment reveals materially broader impact than was known at intake

@@ -40,7 +40,9 @@ Medium
 Moderate digital-channel enhancement
 
 ## Business owner
-Everyday Banking Product
+Maya Shah, Senior Product Manager, Everyday Banking (owning function: Everyday Banking Product)
+
+*Updated with client authorization after intake. This field originally recorded only the owning function, "Everyday Banking Product". The accountable owner was confirmed by the Client Delivery Lead; see [owner-confirmation.md](owner-confirmation.md).*
 
 ## Current status
 Accepted for requirements elaboration
