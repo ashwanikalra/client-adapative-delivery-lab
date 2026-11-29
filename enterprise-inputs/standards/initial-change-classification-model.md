@@ -25,5 +25,3 @@ It uses a modified governance path rather than simply skipping required controls
 ## Application notes
 
 Classification does not by itself determine every artifact or governance requirement. A classification may also change if later analysis reveals materially different impact.
-
-For CR-2026-0147, the client's intake assessment classified it as a Moderate digital-channel enhancement because it changes an existing authenticated customer-facing banking capability and is expected to require technology and control assessment, while nothing currently known indicates a major transformation.
