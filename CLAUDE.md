@@ -4,26 +4,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repository is
 
-A hands-on lab for designing and evolving client-specific, AI-assisted SDLC delivery workflows. It currently has no application code, build, lint or test tooling. It holds Markdown delivery artifacts only. (The `.gitignore` is the stock Python template; no Python project exists yet.)
+A hands-on lab for designing and evolving client-specific, AI-assisted SDLC delivery workflows. It holds Markdown delivery artifacts only. There is no application code, build, lint or test tooling.
 
-## Layout
+## Where information lives
 
-- `enterprise-inputs/` holds client-provided source material only. Do not edit it or add rules to it that the client did not supply.
-  - **Reusable across changes:** `templates/`, `standards/` and `guidance/`. These must not contain anything specific to one change request.
-    - `templates/change-request-template.md` is the client's **Change / Request Record Standard**. It defines the intake fields and whether each one is required, required where known, or optional.
-    - `standards/` holds the Intake Readiness Standard (10 criteria for entry into requirements elaboration) and the Initial Change Classification Model.
-    - `guidance/intake-review-guidance.md` holds the rules for intake reviews. It defines four observation types (standards-based finding, artifact inconsistency, known unresolved item, domain observation), separates blocking issues from elaboration-stage issues, and says domain knowledge must be proportionate and never presented as established client fact.
-    - `guidance/delivery-principles.md` holds general delivery principles: correct upstream artifacts rather than patching downstream, resolve open items progressively across overlapping activities, and mark superseded information as superseded rather than deleting it silently or leaving it looking current.
-  - **Specific to one change:** `changes/<CR-id>/` holds everything the client provides for one change request. Add new change-specific inputs here, never in the reusable folders.
-    - For CR-2026-0147 (debit-card replacement through authenticated digital banking), this folder holds `intake-record.md`, `owner-confirmation.md` (accountable owner: Maya Shah) and `client-clarifications.md` (classification rationale, current readiness position with superseded history, and how open items are handled).
-- `delivery/<CR-id>/` holds delivery outputs we produce for a change request, such as `intake-readiness-assessment.md`. They cite their sources in `enterprise-inputs/` with relative links. There is deliberately no reusable review method or template yet. Add one only once repeated use shows it is needed.
+- `enterprise-inputs/` holds client-provided source material only.
+  - `templates/`, `standards/` and `guidance/` are reusable across changes. They must not contain anything specific to one change request.
+  - `changes/<CR-id>/` holds client-provided information for a single change request.
+- `delivery/<CR-id>/` holds delivery outputs we produce for a change request. Outputs cite their `enterprise-inputs/` sources with relative links, so a reader can tell client evidence from our analysis.
 
-## Working conventions from the client standard
+## Information authority
 
-These rules come from the change-request standard. Apply them to every artifact derived from enterprise inputs (requirements, analysis, designs, and so on):
+- The client is the authority for everything in `enterprise-inputs/`. Change it only to record new client-provided information or with client authorization. Never add rules the client did not supply.
+- When client input mixes reusable practice with change-specific detail, put the reusable part in the reusable folders and the rest under `changes/<CR-id>/`.
+- When information is superseded, mark it as superseded. Do not silently delete it, and do not leave it looking current.
+- Credit client inputs to the role that provided them.
 
-- **Do not invent information to fill a field.** A mandatory field does not justify making up detail early. Statements like "none identified at intake" or "not yet determined" are valid answers.
-- **Keep unknowns explicitly unknown.** Record material gaps as open items. Do not quietly turn them into assumptions. CR-2026-0147 lists its open items (eligibility, supported replacement scenarios, customer journey, exception handling, servicing behaviour); carry them forward and do not resolve them by guessing.
-- **Describe business capability, not solution.** Titles and problem statements should not prescribe a technical solution.
-- **Success indicators and impacted systems are optional at intake.** Do not invent measurable targets or a systems list.
-- Keep within the stated scope and exclusions. For CR-2026-0147, new-card applications and credit-card replacement are out of scope.
+## Working conventions
+
+- Keep changes proportional to the task being performed.
+- Do not begin a new delivery activity without user direction. You may identify or recommend an appropriate next activity when relevant.
+- When available evidence does not support a material decision, surface the ambiguity rather than resolving it through unsupported inference.
+- Do not infer or invent people, names, or role assignments.
+- Read and apply the authoritative client templates, standards and guidance relevant to the work, including their applicability boundaries, rather than relying on summaries of them.
