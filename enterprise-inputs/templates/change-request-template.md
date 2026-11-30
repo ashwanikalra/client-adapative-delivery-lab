@@ -14,6 +14,8 @@ Short description of the requested change, preferably describing the business ca
 **Required:** Yes  
 Business/product area originating the request.
 
+*Terminology (clarified by the Client Delivery Lead):* "Requesting area" and "Owning business area" mean the same thing. "Requesting area" is the preferred standard term. When an intake uses "Owning business area", treat it as this field. Do not create a second organizational-area field.
+
 ### Business owner
 **Required:** Yes  
 Accountable business/product owner.

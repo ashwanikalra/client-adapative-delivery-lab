@@ -32,7 +32,7 @@ A file conforms to this contract only if it has the header, the summary table, a
 - **Decision / action:** <what the response establishes or requires>
 - **Recommended upstream update:** <client artifact and the change recommended, and whether it is recorded in the repository yet; or "None">
 - **Affected artifacts:** <client artifacts holding the answer or needing the update, and assessment sections>
-- **Follow-up:** <outstanding work, for example "awaiting confirmed answer in enterprise-inputs/changes/<CR-id>/" or "recommended intake-record update not yet recorded"; or "None">
+- **Follow-up:** <outstanding work, for example "awaiting confirmed answer in enterprise-inputs/changes/<CR-id>/", "carried forward to requirements elaboration" or "recommended intake-record update not yet recorded"; or "None">
 ```
 
 ## Rules
@@ -40,6 +40,10 @@ A file conforms to this contract only if it has the header, the summary table, a
 - **Fallback terminology.** If entries use this workflow's fallback categories, put this statement immediately after the Summary heading:
   > The terminology below is owned by the intake-review workflow for organizing the review. It is not client-defined policy or classification.
 - IDs (C-01, C-02, …) are stable and never reused or renumbered.
+- **Blocking values and review status** (see [SKILL.md](SKILL.md#review-status)):
+  - **Blocking:** needed to determine the intake-readiness conclusion, or to resolve an intake-level entry condition.
+  - **Potentially blocking:** it is unclear whether the item is an entry condition, so it is also needed to determine readiness. While a Blocking or Potentially blocking item is Open, the review is `Awaiting clarification`, or `Blocked` for governing-criteria gaps.
+  - **Non-blocking:** belongs to requirements elaboration or another later activity. It may stay Open while the review is `Complete`. Its Follow-up names the activity it is carried forward to.
 - A response counts only if it is held in the repository's client inputs. A response that exists only in conversation is not recorded; the item stays **Open**.
 - **Answered** means a response from a respondent with authority has been recorded. If authority is missing, or the source is unattributed, keep the status **Open** and say in Follow-up what is needed.
 - **Superseded:** the question was replaced by a later item. Name that item. **Withdrawn:** the question no longer applies. Give the reason. Keep both entries; never delete one.

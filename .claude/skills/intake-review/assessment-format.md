@@ -14,7 +14,7 @@ A file conforms to this contract only if it has the header fields and the number
 **Request:** <title as recorded in the intake>
 **Classification:** <as recorded, or "Not recorded">
 **Recorded status:** <as recorded>
-**Review status:** Complete | Awaiting clarification (<blocking IDs>) | Blocked: governing criteria unavailable or unresolved (<EG clarification IDs>)
+**Review status:** Complete | Awaiting clarification (<blocking and potentially blocking IDs>) | Blocked: governing criteria unavailable or unresolved (<EG clarification IDs>)
 **Last updated:** <YYYY-MM-DD>
 **Audience:** <from client guidance>
 
@@ -25,8 +25,10 @@ client material you considered but did not apply, with the reason.
 Then a legend for the evidence labels: Client evidence, Unresolved, Domain observation.
 
 ## 1. Readiness conclusion
-Complete or awaiting clarification: one statement, including any conditions. Answer
-each part of the client's overall readiness test, if one is defined.
+Complete: one statement of the readiness conclusion, including any conditions.
+Awaiting clarification: one statement of the provisional position, naming the
+blocking clarification IDs it depends on. Do not present it as settled.
+Either way, answer each part of the client's overall readiness test, if one is defined.
 Client position: record any readiness position stated in the client evidence, and
 whether this assessment agrees with it. If it disagrees, show both positions and
 reference the reconciliation clarification.
@@ -56,8 +58,9 @@ action an owner role (or a person established by client evidence) and say when i
 needed.
 
 ## 6. Carried forward
-Entry conditions and their state, open items, non-blocking clarification IDs, and
-expectations for later activities set out in the client material.
+Entry conditions and their state, open items, non-blocking clarification IDs still
+open (each with the activity it is carried forward to), and expectations for later
+activities set out in the client material.
 
 ## 7. Assessment history
 Dated entries for changes to the review status, conclusion or criterion results.
@@ -66,6 +69,8 @@ or evidence that caused the change.
 ```
 
 ## Rules
+
+- **Review status** follows the review-status rule in [SKILL.md](SKILL.md#review-status). `Complete` is correct when the readiness determination is supported and no open clarification is needed to determine readiness. Open non-blocking clarifications do not prevent `Complete`; list them in section 6. `Awaiting clarification` lists only Blocking and Potentially blocking IDs.
 
 - **Fallback terminology.** If sections 2 or 4 use this workflow's fallback result terms or categories, put this statement immediately before the first such use:
   > The terminology below is owned by the intake-review workflow for organizing the review. It is not client-defined policy or classification.

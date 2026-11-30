@@ -76,13 +76,31 @@ The client may define categories but not result terms, or the reverse. Use the f
 
 Enterprise guidance gaps/conflicts and client-position discrepancies are review-process items, always owned by this workflow. Label them as such even when the client defines its own categories.
 
+## Review status
+
+The assessment's **Review status** depends on whether anything still open is needed to determine intake readiness. It does not depend on whether anything at all is still open.
+
+| Status | Use when |
+|---|---|
+| `Complete` | The readiness determination is supported by the evidence, and no unresolved intake-level blocker or clarification is needed to determine readiness. |
+| `Awaiting clarification` | An open clarification is needed to determine the intake-readiness conclusion, or to resolve an intake-level entry condition. List those clarification IDs. |
+| `Blocked: governing criteria unavailable or unresolved` | Readiness cannot be assessed because governing criteria are missing, unmappable or conflicting (see the [persisted block](#after-a-valid-target-is-identified-persist-the-block-then-pause)). List the EG clarification IDs. |
+
+The status follows from the **Blocking** value of the open clarifications:
+
+- **Blocking** and **Potentially blocking** items are needed to determine readiness. While any is Open, the status is `Awaiting clarification`, unless the review is `Blocked`. This covers:
+  - an unmet or unconfirmed entry condition;
+  - an item whose blocking effect is unclear;
+  - a client-position discrepancy.
+- **Non-blocking** items are questions or open items that belong to requirements elaboration or another later delivery activity. They do **not** keep the review in `Awaiting clarification`. Record them as open in the clarification log and carry them forward under the applicable client guidance on open items. A review with only non-blocking items open is `Complete`.
+
 ## Workflow
 
 ### 1. Check the prerequisites and the mode
 
 - Apply the [pre-review stop conditions](#before-a-review-can-begin-stop-and-create-nothing).
 - **New review:** neither artifact exists in `delivery/<CR-id>/`.
-- **Resume:** both artifacts exist and conform, and clarifications are open. Go to [Resume](#resume-after-client-clarification).
+- **Resume:** both artifacts exist and conform, and clarifications are open, whether blocking or non-blocking. Go to [Resume](#resume-after-client-clarification).
 - **Reassessment:** both artifacts exist and conform, and the user asks for a fresh review or the client material has changed. Run steps 2–8 and update the artifacts in place, keeping their history.
 
 ### 2. Identify the target and its classification
@@ -112,7 +130,7 @@ Read the intake record and the classification from the change folder. A missing 
 - Assess each criterion in the applicable readiness material, using its own numbering and wording. Give a result, quote evidence with a source reference, and link any clarification IDs.
 - If the standard defines an overall readiness test, answer each part of it explicitly.
 - **Blocking** means an applicable client standard, guidance or decision makes the item an entry condition. If it is unclear whether something blocks, mark it *potentially blocking* and raise a clarification. Everything else may be resolved progressively in later activities, as the client guidance on open items describes.
-- Write the conclusion as a single statement, with any conditions named.
+- Write the conclusion as a single statement, with any conditions named. If the status is `Awaiting clarification`, the statement names the blocking clarification IDs it depends on, and it is not presented as settled.
 - **Client position versus review evidence.** If the client evidence states its own readiness position, record it and still assess the criteria independently.
   - If the two agree, say so.
   - If they disagree, report both positions side by side and raise a blocking clarification, directed to the client authority over readiness, asking for the discrepancy to be reconciled.
@@ -127,6 +145,7 @@ Read the intake record and the classification from the change folder. A missing 
 ### 7. Raise clarifications
 
 - Raise a clarification only where client authority or evidence is needed and the answer matters: an entry condition, a material finding, a material domain observation, a guidance gap, or a client-position discrepancy. One focused question per item. No speculative questionnaires.
+- Tag each item **Blocking**, **Potentially blocking** or **Non-blocking**. The tag sets the review status (see [Review status](#review-status)).
 - Direct each item to the role with authority over it, using role definitions from client guidance. Name a person only where client evidence assigns that person to the role for this change. If authority for the question is not defined, say so in the item.
 - Do not duplicate an existing item. Reference the open item instead.
 - Write the items to the clarification log **before** presenting them.
@@ -134,19 +153,23 @@ Read the intake record and the classification from the change folder. A missing 
 ### 8. Write the artifacts and report
 
 - Write or update both artifacts using [assessment-format.md](assessment-format.md) and [clarifications-format.md](clarifications-format.md).
-- If any clarification is open, follow [Pause](#pause).
+- Set the review status by the [Review status](#review-status) rule.
+  - `Awaiting clarification` or `Blocked`: follow [Pause](#pause).
+  - `Complete` with non-blocking clarifications still open: do not pause. Carry the open items forward in the assessment, and report them as carried forward.
 - Report to the user:
   - the review status and conclusion (or why there is none);
   - blocking items;
-  - open clarification IDs and who each is for;
+  - open clarification IDs, who each is for, and whether each blocks or is carried forward;
   - recommended upstream client-artifact updates, and whether each has been recorded in the repository;
   - any ambiguities.
 
 ## Pause
 
-When clarifications are open:
+Pause only when the review status is `Awaiting clarification` or `Blocked`, that is, when an open clarification is needed to determine readiness. Open non-blocking clarifications on their own never cause a pause.
 
-- Set **Review status** in the assessment to `Awaiting clarification` (listing the blocking IDs), or keep the `Blocked: …` status if governing criteria are the problem.
+When pausing:
+
+- Set **Review status** in the assessment to `Awaiting clarification` (listing the blocking and potentially blocking IDs), or keep the `Blocked: …` status if governing criteria are the problem.
 - The persisted artifacts are the hand-off. A later session resumes from the repository, not from this conversation.
 - Tell the user that confirmed client answers, and any recommended upstream updates the client authorizes, must be recorded in `enterprise-inputs/` outside this skill: in `changes/<CR-id>/`, or in the governing folders for enterprise guidance. They can then resume with `/intake-review <CR-id>`. List the clarification IDs and recommended updates waiting on that.
 - Stop. Do not answer the questions yourself, assume answers, or begin downstream work.
@@ -165,4 +188,4 @@ When clarifications are open:
    - Otherwise, reassess only the criteria and observations the new evidence affects, and update the conclusion if it changes.
    - Move superseded statuses, conclusions and results into the assessment's history.
 7. **Close or replace items.** Mark items that no longer apply as *Superseded* or *Withdrawn*, with the reason. New questions that arise from the answers get new IDs.
-8. **Report.** Report as in step 8, and pause again if anything remains open.
+8. **Set the status and report.** Set the review status by the [Review status](#review-status) rule, and report as in step 8. Pause again only if the status is `Awaiting clarification` or `Blocked`. Non-blocking items that remain open are carried forward.
