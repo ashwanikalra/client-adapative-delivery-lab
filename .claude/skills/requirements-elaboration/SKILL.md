@@ -1,37 +1,37 @@
 ---
 name: requirements-elaboration
-description: Progressively elaborate the requirements (feature and user stories) for one change request held in this repository, using the client templates, standards and guidance in enterprise-inputs/. Maintains a discovery log, feature, user stories and a working readiness self-check, and carries the work through pauses for client evidence. Run with /requirements-elaboration <CR-id>.
-argument-hint: "<CR-id>"
+description: Progressively elaborate the requirements (feature and user stories) for one change request held in this repository, using the client templates, standards and guidance in enterprise-inputs/. Maintains a discovery log, feature, user stories and a working readiness self-check, and carries the work through pauses for client evidence. Also processes findings from the latest independent requirements-review report through proposed dispositions, approval, correction and verification. Run with /requirements-elaboration <CR-id> [approvals].
+argument-hint: "<CR-id> [approvals of review findings by ID]"
 disable-model-invocation: true
 ---
 
 # Requirements elaboration
 
-Elaborate one change request's requirements progressively from authoritative client evidence. Maintain the four owned artifacts, raise small rounds of focused discovery questions, and carry the work through pauses for client evidence until the requirements package is ready for business review.
+Elaborate one change request's requirements progressively from authoritative client evidence. Maintain the owned artifacts, raise small rounds of focused discovery questions, and carry the work through pauses for client evidence until the requirements package is ready for business review. When an independent review report exists, process its findings through [review-findings.md](review-findings.md).
 
 This skill holds **no client rules**. Template fields, readiness expectations, quality rules, roles, decision authority and terminology all come from the client material in `enterprise-inputs/`, read fresh on each run. Do not rely on memory, on this skill's files, on other changes' outputs, or on earlier runs' summaries of client material.
 
 ## Responsibility boundary
 
-The **main agent** is the workflow coordinator. It talks to the user, invokes this skill, presents the discovery questions, receives confirmed client responses, records client-authorized information under `enterprise-inputs/`, applies authorized corrections to client-owned artifacts, decides when to invoke this skill again, and coordinates later capabilities and activities.
+The **main agent** is the workflow coordinator. It talks to the user, invokes this skill, presents the discovery questions, receives confirmed client responses, records client-authorized information under `enterprise-inputs/`, applies authorized corrections to client-owned artifacts, relays the user's approvals of review-finding dispositions, decides when to invoke this skill again, and coordinates later capabilities and activities, including any independent review.
 
 **This skill** owns the elaboration procedure and its [owned artifacts](#owned-artifacts). It reads client evidence and never writes it.
 
 ## Ground rules
 
-- **Repository inputs only.** Client evidence is read only from this repository: change information from `enterprise-inputs/changes/<CR-id>/`, and governing material from `enterprise-inputs/templates/`, `standards/` and `guidance/`. Answers pasted into the conversation, delivery outputs (including this skill's own artifacts and intake-review outputs) and external systems (Jira, Confluence, SharePoint, databases, APIs) are not client evidence. Client information that exists only elsewhere must first be recorded in the change folder by the main agent.
+- **Repository inputs only.** Client evidence is read only from this repository: change information from `enterprise-inputs/changes/<CR-id>/`, and governing material from `enterprise-inputs/templates/`, `standards/` and `guidance/`. Answers pasted into the conversation, delivery outputs (including this skill's own artifacts, intake-review outputs and independent review reports) and external systems (Jira, Confluence, SharePoint, databases, APIs) are not client evidence. Client information that exists only elsewhere must first be recorded in the change folder by the main agent.
 - **`enterprise-inputs/` is read-only.** Never create, modify, supersede or delete anything under it, whatever the evidence or authorization. Recommend and track [upstream corrections](#upstream-corrections) instead.
 - **Evidence only.** Every substantive statement in the feature or stories is cited client evidence, a client decision by a role with authority for it, or an explicitly labelled unresolved item. Domain knowledge and plausible inference may prompt a question, labelled as a domain observation. They never become a requirement, business rule, acceptance criterion, scope boundary, established assumption or decision until an authorized client participant establishes it in the repository.
 - **Unknowns stay visible.** Never fill a required field, rule or acceptance criterion with plausible content to make it look complete. Record it as unresolved and link the discovery item. Never turn an unanswered question into an assumption.
 - **Behaviour, not design.** Describe required business behaviour. Technical implementation appears only where client evidence establishes it as a genuine business or organizational constraint, labelled as such.
 - **Invent nothing.** Do not create client identifiers, people, names, role assignments, dates, classifications, criteria, decisions or answers. Use workflow keys, labelled as such.
 - **Supersede, don't erase.** Superseded requirements, decisions and states stay in the owned artifacts, marked superseded and dated, so they cannot be read as current.
-- **Stay in scope.** Do not perform intake review, solution design, architecture or control assessment, independent review, or any other delivery activity, and do not create reviewer agents. You may recommend a next activity.
+- **Stay in scope.** Do not perform intake review, solution design, architecture or control assessment, independent review, or any other delivery activity, and do not create or invoke reviewer agents. Processing findings from existing independent review reports is in scope; review reports are read-only to this skill. You may recommend a next activity.
 - **Follow the repository conventions** in `CLAUDE.md`.
 
 ## Runtime input
 
-`$ARGUMENTS` is one change ID whose folder `enterprise-inputs/changes/<CR-id>/` exists. Never choose a change request yourself.
+The first token of `$ARGUMENTS` is one change ID whose folder `enterprise-inputs/changes/<CR-id>/` exists. Never choose a change request yourself. Any remaining text is the user's instruction for this run. It is used only for approvals of review-finding dispositions, which must name the finding IDs (see [review-findings.md §3](review-findings.md#3-approval-authority)).
 
 ## Owned artifacts
 
@@ -43,8 +43,9 @@ All under `delivery/<CR-id>/requirements/`. This skill writes nothing else.
 | `feature.md` | Current feature-level business view, with maturity | [formats/feature.md](formats/feature.md) |
 | `user-stories.md` | All current stories for the feature, each with maturity | [formats/user-stories.md](formats/user-stories.md) |
 | `requirements-readiness-assessment.md` | Working readiness self-check: sources, entry check, criterion status, traceability, blockers | [formats/readiness-assessment.md](formats/readiness-assessment.md) |
+| `review-findings-tracker.md` | Created only once a review report is processed. Independent review findings: evaluation, disposition, approval, correction, verification, status | [formats/review-findings-tracker.md](formats/review-findings-tracker.md) |
 
-How they interact: discovery items in the log carry the decisions and their repository sources; the feature and stories cite those sources and link the items; the readiness assessment checks the feature and stories against the applicable standard, lists what blocks the next maturity state, and points back to log items. The log is never the only home of a client fact; the cited `enterprise-inputs/` file is.
+How they interact: discovery items in the log carry the decisions and their repository sources; the feature and stories cite those sources and link the items; the readiness assessment checks the feature and stories against the applicable standard, lists what blocks the next maturity state, and points back to log items. The log is never the only home of a client fact; the cited `enterprise-inputs/` file is. The review-findings tracker records how each reviewer finding was handled and links to the immutable report. Corrections it drives cite client evidence for their content and the finding ID as their cause. The tracker does not track business discovery; that stays in the log.
 
 ## Hard stops: stop and create nothing
 
@@ -54,7 +55,7 @@ Stop without creating or changing any artifact, and tell the user exactly which 
 2. `enterprise-inputs/changes/<CR-id>/` does not exist.
 3. **No authoritative intake evidence** for the change exists in its folder.
 4. **Intake entry conditions are not shown to be satisfied**, or cannot be determined from client evidence (see [step 2](#2-confirm-the-intake-entry-conditions)). Name the condition, the evidence found and what is needed.
-5. **Non-conforming requirements artifacts exist.** Any file in `delivery/<CR-id>/requirements/` does not follow its contract, the folder contains files other than the four owned artifacts, or some owned artifacts exist while `requirements-discovery-log.md` or `requirements-readiness-assessment.md` is missing. Leave everything unchanged. Explain that the artifacts were created outside the current skill contract, that migration is not part of this skill, and ask the user how to proceed.
+5. **Non-conforming requirements artifacts exist.** Any file in `delivery/<CR-id>/requirements/` does not follow its contract, the folder contains files other than the owned artifacts, or some owned artifacts exist while `requirements-discovery-log.md` or `requirements-readiness-assessment.md` is missing. The review-findings tracker is optional. It exists only after a review report has been processed. Leave everything unchanged. Explain that the artifacts were created outside the current skill contract, that migration is not part of this skill, and ask the user how to proceed.
 
 ## Persisted block: governing material unavailable
 
@@ -107,9 +108,10 @@ Discovery item **Blocking** values are judged against the applicable readiness m
 ### 1. Check the prerequisites and the mode
 
 - Apply the [hard stops](#hard-stops-stop-and-create-nothing).
-- **New:** no owned artifacts exist. Run steps 2–9.
+- **New:** no owned artifacts exist. Run steps 2–10.
 - **Resume:** the owned artifacts exist and conform. Go to [Resume](#resume).
-- **Reassessment:** the owned artifacts exist and conform, and the user asks for a fresh pass or the governing material has changed. Run steps 2–9, updating in place and keeping history.
+- **Reassessment:** the owned artifacts exist and conform, and the user asks for a fresh pass or the governing material has changed. Run steps 2–10, updating in place and keeping history.
+- In every mode, [step 8](#8-process-independent-review-findings) checks for independent review reports. If there are none, nothing changes.
 
 ### 2. Confirm the intake entry conditions
 
@@ -161,7 +163,16 @@ Something the client records as to be validated or not yet determined is unresol
 
 See [Upstream corrections](#upstream-corrections).
 
-### 8. Run the working checks and update the readiness assessment
+### 8. Process independent review findings
+
+Follow [review-findings.md](review-findings.md), after the requirements reflect all current client evidence:
+
+- Discover the latest report.
+- If its run is new, evaluate every finding, record proposed dispositions in the tracker, present the summary and **stop for approval**. Write nothing else because of the findings.
+- If its run is already Processed, do not re-evaluate it. Record new approvals, apply approved corrections, and verify before closing.
+- Never reopen earlier runs automatically, and never modify a review report.
+
+### 9. Run the working checks and update the readiness assessment
 
 - Run the [working checks](working-checks.md) over the feature, stories and log. Fix defects in owned artifacts; raise discovery items for defects that need client input.
 - Assess each expectation in the applicable readiness material, in its own structure and wording, with a working status, evidence and linked items.
@@ -169,11 +180,12 @@ See [Upstream corrections](#upstream-corrections).
 - If the material requires business acceptance and every other expectation is supported, raise an acceptance item to the role with that authority. Acceptance counts only when recorded in the change folder by that role.
 - State that the assessment is a working self-check by the elaboration workflow, not an independent review.
 
-### 9. Write the artifacts and report
+### 10. Write the artifacts and report
 
 - Write or update the owned artifacts per their contracts, and set the workflow status.
-- Report: workflow status and maturity of the feature and each story; what changed in this pass; this round's discovery items with ID, intended respondent role and Blocking value; open items carried forward and to which activity; recommended upstream corrections and whether each is recorded; blockers to the next maturity state; any ambiguity in the evidence or governing material.
+- Report: workflow status and maturity of the feature and each story; what changed in this pass; this round's discovery items with ID, intended respondent role and Blocking value; open items carried forward and to which activity; recommended upstream corrections and whether each is recorded; review-finding status ([review-findings.md §9](review-findings.md#9-report)); blockers to the next maturity state; any ambiguity in the evidence or governing material.
 - Then:
+  - if step 8 stopped for approval of proposed dispositions: stop, as described in [review-findings.md §4](review-findings.md#4-record-present-and-stop);
   - if any item in this round, or any Blocking item, awaits client input, or the status is `Blocked`: [pause](#pause);
   - if the package reached `Ready for business review`: report it and stop. Do not start an independent review; the user decides what happens next;
   - otherwise stop.
@@ -198,4 +210,5 @@ When a discovery decision changes, or reveals missing or incorrect, authoritativ
 6. **Reassess only what is affected.** Update only the feature sections, stories, acceptance criteria and readiness criteria the evidence touches. Move superseded content to history. Re-run the working checks.
 7. **Upstream corrections.** Close any the repository now shows, citing the file. Keep the rest open. Raise new ones the answers reveal.
 8. **New questions only where answers create them.** Mark items that no longer apply Superseded or Withdrawn, with the reason.
-9. **Report** as in step 9. Pause again only when material client input is still required.
+9. **Review findings.** Run [step 8](#8-process-independent-review-findings). A Processed run continues only where new approvals or newly recorded client evidence allow it.
+10. **Report** as in step 10. Pause again only when material client input is still required.

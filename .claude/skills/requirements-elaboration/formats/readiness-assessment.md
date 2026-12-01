@@ -59,7 +59,8 @@ contradictions found.
 | # | Check | Result (Pass / Defect fixed / Open) | Notes and items |
 
 ## 8. Blockers to the next maturity state
-Each blocker with its RD item and who must act.
+Each blocker with its RD item, or independent review finding ID from the review-findings
+tracker, and who must act.
 
 ## 9. Recommended upstream corrections
 | RD item | Client artifact | Recommended correction | Recorded in repository? |

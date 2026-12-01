@@ -40,3 +40,4 @@ superseded with its cause.
 - A story exists only for behaviour that client evidence establishes. It may be partly unresolved; a story whose behaviour is wholly unknown is not created, and the gap stays in the discovery log.
 - Acceptance criteria describe observable, testable behaviour from evidence; they are not padded to reach a count.
 - A withdrawn or superseded story or criterion stays in the file, marked as such with date and cause, and is excluded from the Summary's current set.
+- A correction made for an independent review finding names the finding ID as its cause in History, as in [feature.md](feature.md).

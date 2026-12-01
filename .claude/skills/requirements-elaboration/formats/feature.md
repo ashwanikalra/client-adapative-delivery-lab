@@ -55,3 +55,4 @@ Domain observations never appear as feature content; they live in the discovery 
 - Required template fields always appear, even when wholly unresolved.
 - Optional or conditional fields appear only where evidence makes them applicable; never with speculative content.
 - Keys (FB, BR) are stable, never reused. Superseded items stay, struck through or marked superseded, with date and cause.
+- A correction made for an independent review finding names the finding ID (for example `IR-001-F01`) as its cause in History. Its content is still labelled with client provenance. A review report is never a provenance source.

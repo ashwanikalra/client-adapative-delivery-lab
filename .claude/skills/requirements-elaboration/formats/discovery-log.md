@@ -53,3 +53,4 @@ Discovery question · Domain observation · Business acceptance · Upstream corr
 - **Answered** requires a recorded response from a respondent with authority for it. Missing authority or an unattributed source keeps the item Open, with Follow-up naming who must confirm.
 - A later response that changes an earlier one keeps the earlier response, marked superseded and dated.
 - Never delete an entry.
+- Independent review findings are tracked in the review-findings tracker, not here. An item is raised from a finding only with the user's explicit approval. Its *Why raised* cites the finding ID. Text corrected for a finding is kept, marked superseded and dated, with the finding ID as the cause.
