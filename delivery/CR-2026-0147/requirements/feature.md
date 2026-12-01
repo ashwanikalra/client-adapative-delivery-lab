@@ -1,6 +1,6 @@
 # Feature: Request replacement of an existing debit card through digital banking
 
-**Maturity:** Ready for business review. In the [working readiness assessment](requirements-readiness-assessment.md), every applicable readiness expectation is Supported except business acceptance. No Blocking or Potentially blocking item stands in the way of this state, and the working checks find no unresolved defect. Business acceptance by Maya Shah is not yet recorded (RD-21). This is a working self-check, not an independent review.
+**Maturity:** Accepted for solution assessment. Business acceptance by Maya Shah, accountable business/product owner, is recorded in [business-acceptance.md](../../../enterprise-inputs/changes/CR-2026-0147/business-acceptance.md) (RD-21) and covers the current content. In the [working readiness assessment](requirements-readiness-assessment.md), every applicable readiness expectation is Supported. Open items RD-08, RD-09, RD-15 and RD-20 remain open for later activities; the acceptance does not resolve them, and it is not architecture, control, UX or solution-design approval. This is a working self-check, not an independent review.
 **Feature key:** F01 (workflow key, not a client identifier) · **Client identifier:** Not yet assigned
 **Originating change request:** CR-2026-0147 ([intake-record.md](../../../enterprise-inputs/changes/CR-2026-0147/intake-record.md))
 **Template:** [feature-template.md](../../../enterprise-inputs/templates/feature-template.md)
@@ -123,7 +123,7 @@ No assumptions have been established. The established constraints are recorded u
 
 Daniel Mercer, Delivery Lead, coordinates subsequent delivery participation for these items. Architecture and control representatives will be confirmed when those assessments begin. Sofia Bennett contributes to outstanding servicing questions within her authority. Maya Shah retains authority over business requirements and scope decisions. [Client evidence: [discovery-responses-round-4.md — RD-19](../../../enterprise-inputs/changes/CR-2026-0147/discovery-responses-round-4.md#rd-19-ownership-of-items-carried-into-later-activities)]
 
-Business acceptance by Maya Shah is not yet recorded [Unresolved: RD-21].
+Business acceptance by Maya Shah is recorded (RD-21). She confirms that the remaining deferred/open items above may progress into their appropriate later delivery activities, and that the acceptance does not imply they are resolved. [Client decision: [business-acceptance.md](../../../enterprise-inputs/changes/CR-2026-0147/business-acceptance.md), accountable business/product owner] *Superseded 2026-12-01 (cause: RD-21):* "Business acceptance by Maya Shah is not yet recorded [Unresolved: RD-21]."
 
 Details are in the [discovery log](requirements-discovery-log.md).
 
@@ -141,7 +141,7 @@ CR-2026-0147 ([intake-record.md](../../../enterprise-inputs/changes/CR-2026-0147
 
 | Story ID | Title | Maturity | Traces to (FB / BR) |
 |---|---|---|---|
-| F01-S01 | Request replacement of an existing debit card | Ready for business review | FB-01 to FB-05; BR-01 to BR-05 |
+| F01-S01 | Request replacement of an existing debit card | Accepted for solution assessment | FB-01 to FB-05; BR-01 to BR-05 |
 
 See [user-stories.md](user-stories.md).
 
@@ -198,3 +198,7 @@ See [user-stories.md](user-stories.md).
   - *Superseded (cause: RD-18).* FAC-1 closing sentence: "Required business-level next steps in the confirmation are not yet established [Unresolved: RD-18]."
   - *Superseded (cause: RD-18, RD-19).* Open-question rows: "RD-18 | Which business-level next steps, if any, the confirmation must tell the customer while awaiting replacement | Potentially blocking"; "RD-19 | Ownership of RD-08 and of the RD-15 channel input | Potentially blocking".
   - Added: open item RD-20 (Non-blocking); participation note for open items; business acceptance item RD-21.
+
+- 2026-12-01: Business acceptance incorporated ([business-acceptance.md](../../../enterprise-inputs/changes/CR-2026-0147/business-acceptance.md): RD-21, decided by Maya Shah, accountable business/product owner).
+  - Moved from **Ready for business review** to **Accepted for solution assessment**. Basis: the readiness conditions for Ready for business review continue to hold in the working readiness assessment, and business acceptance by the role the Requirements Readiness Standard requires is now recorded in the change folder. The acceptance covers the current content, which is unchanged since commit `822b801`. No business requirement, rule or acceptance criterion changed.
+  - *Superseded (cause: RD-21).* Maturity: "Ready for business review. … Business acceptance by Maya Shah is not yet recorded (RD-21). …"; Stories table maturity for F01-S01: "Ready for business review"; open-question line "Business acceptance by Maya Shah is not yet recorded [Unresolved: RD-21]."

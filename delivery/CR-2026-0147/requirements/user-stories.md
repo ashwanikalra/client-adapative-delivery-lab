@@ -9,11 +9,11 @@
 
 | Story ID | Title | Maturity | Traces to (FB / BR) | Open items |
 |---|---|---|---|---|
-| F01-S01 | Request replacement of an existing debit card | Ready for business review | FB-01 to FB-05; BR-01 to BR-05 | RD-21 (business acceptance); Non-blocking: RD-20, RD-15, RD-08, RD-09 |
+| F01-S01 | Request replacement of an existing debit card | Accepted for solution assessment | FB-01 to FB-05; BR-01 to BR-05 | Non-blocking: RD-20, RD-15, RD-08, RD-09 (business acceptance recorded: RD-21) |
 
 ## F01-S01: Request replacement of an existing debit card
 
-**Maturity:** Ready for business review. The story incorporates round-1 to round-4 answers from the accountable business/product owner and the debit-card servicing SME (RD-01 to RD-03, RD-06, RD-10, RD-11, RD-13, RD-17, RD-18). Its acceptance criteria cover the established behaviour. Its remaining open items are Non-blocking. Business acceptance by Maya Shah is not yet recorded (RD-21). See the [working readiness assessment](requirements-readiness-assessment.md).
+**Maturity:** Accepted for solution assessment. Business acceptance by Maya Shah, accountable business/product owner, is recorded in [business-acceptance.md](../../../enterprise-inputs/changes/CR-2026-0147/business-acceptance.md) (RD-21) and covers the current content. The story incorporates round-1 to round-4 answers from the accountable business/product owner and the debit-card servicing SME (RD-01 to RD-03, RD-06, RD-10, RD-11, RD-13, RD-17, RD-18). Its acceptance criteria cover the established behaviour. Its remaining open items are Non-blocking and may progress into their later activities; the acceptance does not resolve them. See the [working readiness assessment](requirements-readiness-assessment.md).
 **Client identifier:** Not yet assigned · **Related feature:** [F01](feature.md) · **Traces to:** FB-01, FB-02, FB-03, FB-04, FB-05
 
 ### Story ID
@@ -80,7 +80,7 @@ When the request cannot be completed digitally, including when the card does not
 
 ### Open questions / assumptions
 
-No assumptions have been established. Open, all Non-blocking: RD-20, RD-15, RD-08, RD-09. Business acceptance is not yet recorded: RD-21 (see [discovery log](requirements-discovery-log.md)).
+No assumptions have been established. Open, all Non-blocking: RD-20, RD-15, RD-08, RD-09. Business acceptance is recorded: RD-21 (see [discovery log](requirements-discovery-log.md)). *Superseded 2026-12-01 (cause: RD-21):* "Business acceptance is not yet recorded: RD-21".
 
 ### History
 
@@ -112,3 +112,7 @@ No assumptions have been established. Open, all Non-blocking: RD-20, RD-15, RD-0
   - *Superseded (cause: RD-18).* Unresolved acceptance area: "which business-level next steps, if any, the confirmation must tell the customer while awaiting replacement [Unresolved: RD-18]."
   - *Superseded (cause: RD-18, RD-19).* Open questions: "Open: RD-18, RD-15, RD-08, RD-09."
   - Added: RD-18 note on F01-S01-AC12 (the criterion itself is unchanged); unresolved acceptance area RD-20.
+
+- 2026-12-01: Business acceptance incorporated ([business-acceptance.md](../../../enterprise-inputs/changes/CR-2026-0147/business-acceptance.md): RD-21, decided by Maya Shah, accountable business/product owner).
+  - Moved from **Ready for business review** to **Accepted for solution assessment**. Basis: business acceptance by the required role is recorded in the change folder and covers the current content (unchanged since commit `822b801`), and the working readiness assessment shows every expectation Supported. No acceptance criterion changed.
+  - *Superseded (cause: RD-21).* Maturity: "Ready for business review. … Business acceptance by Maya Shah is not yet recorded (RD-21)."; Summary open items: "RD-21 (business acceptance); Non-blocking: RD-20, RD-15, RD-08, RD-09".
