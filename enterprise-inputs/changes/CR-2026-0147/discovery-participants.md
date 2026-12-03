@@ -25,4 +25,6 @@ Record other participants only when they are established.
 - Sofia Bennett contributes to outstanding servicing questions within her authority.
 - Maya Shah retains authority over business requirements and scope decisions.
 
+*Updated 2026-12-03:* Solution Assessment & Design has started. Its participants, including Aisha Rahman as Solution Architect, are recorded in [solution-assessment-participants.md](solution-assessment-participants.md). This table still records requirements discovery only. Its "Not yet established" entries for UX and Technology Representatives describe the requirements discovery group and are unchanged.
+
 *Note:* This file previously held the full role descriptions, written in terms of this change: for example, Maya as decision-maker, and the delivery lead as not the authority for debit-card business rules. The client has since confirmed those role boundaries as reusable, and they now live in the guidance linked above. Applied to this change, "the change's business rules" means debit-card business rules, and the SMEs are people with knowledge of the existing debit-card servicing business process.
