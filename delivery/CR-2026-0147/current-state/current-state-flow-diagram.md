@@ -40,7 +40,7 @@ sequenceDiagram
     CMP01-->>CUST: Presents the customer's debit cards
     Note over CMP01: Does not determine authoritative card status. On retrieval failure uses standard servicing-error behaviour, no reconstruction from cache - SRC-01
     Note over CMP01: No current debit-card replacement journey - SRC-01
-    Note over CMP02: No current replacement operation - SRC-01
+    Note over CMP02: No current replacement operation - SRC-01. No approved consumer access to replacement operations - SRC-25
 ```
 
 ### Flow B: Existing assisted replacement servicing
@@ -50,6 +50,7 @@ sequenceDiagram
     actor CUST as Customer
     actor REP as Servicing representative
     participant CMP08 as CMP-08 Existing card-servicing tooling
+    participant CMP03 as CMP-03 Card Servicing API
     participant CMP04 as CMP-04 Debit Card Management Platform
     participant CMP06 as CMP-06 Customer Profile Service
     participant CMP05 as CMP-05 Card Fulfillment Service
@@ -58,16 +59,19 @@ sequenceDiagram
     REP->>CMP08: Assisted: identify customer and card, establish replacement scenario
     REP->>CMP08: Assisted: apply existing servicing eligibility and restrictions
     Note over CMP04: Authoritative with established card-servicing processes for card status and servicing restrictions - SRC-01
-    Note over CMP08,CMP04: IF-04 ? Assisted: initiate an eligible replacement through the existing enterprise servicing integration. Replacement scenario and servicing information move to CMP-04. Style not stated. Reuse outside assisted tooling not established - GAP CS-01. Tooling owner - GAP CSG-003
+    Note over CMP08,CMP04: IF-08 then IF-03 ? Assisted: initiate an eligible replacement. Path CMP-08 to CMP-03 to CMP-04 - SRC-25. Replacement scenario, servicing information and the servicing context the operations assume move to CMP-04. Style not stated. Digital consumption not established - GAP CS-01. Application owner - GAP CSG-003
     alt Damaged card
         Note over CMP04: Existing card can remain active during the normal replacement period unless an applicable servicing condition requires different treatment - SRC-01
     else Lost or stolen card
-        Note over CMP04: Existing card made unusable as part of accepting replacement - SRC-01
-        Note over CMP04: GAP CS-02 - whether status change and replacement creation are one transaction, coordinated operations or separate actions is not established
+        Note over CMP04: Coordinated servicing operation, not one database transaction - SRC-25
+        Note over CMP04: 1 evaluate servicing conditions, 2 card moved to a status preventing normal use, 3 replacement request accepted, 4 fulfillment initiated separately - SRC-25
+        Note over CMP04: Accepted only if the card has been made unusable. If the card is made unusable but acceptance fails, the card stays unusable, no success is reported and the case is directed to operational follow-up - SRC-25
+        Note over CMP04: GAP CS-02 - detailed recovery and intermediate statuses not documented. GAP CSG-005 - requirements treatment of this partial-failure case not established
     end
+    Note over CMP08,CMP04: ? Outcome returned to the assisted consumer as Accepted, Eligibility restriction, Validation failure or Technical failure - SRC-25. Technical failure may not reveal the final state of every servicing action. Digital-consumer exposure not established - GAP CSG-004
     Note over CMP06: IF-06 ? Existing servicing process obtains maintained delivery address, synchronous. Calling component not established - GAP CSG-001. Rules for unsuitable address incomplete - GAP CS-06
     CMP04-)CMP05: IF-05 Initiate physical replacement-card fulfillment, after acceptance
-    Note over CMP05: Fulfillment continues outside the initiating interaction. Accepted is not produced or delivered - SRC-01. Upstream status visibility not established - GAP CS-04
+    Note over CMP05: Fulfillment continues outside the initiating interaction. Accepted is not produced or delivered - SRC-01. Failure or delay after acceptance does not reverse a lost or stolen card being made unusable - SRC-25. Upstream status visibility not established - GAP CS-04
 ```
 
 ## Element mapping
@@ -83,40 +87,51 @@ sequenceDiagram
 | Flow A: CMP02 → CMP03 and response | IF-02 | SRC-01 §2, §3 |
 | Flow A: CMP03 → CMP04 and response | IF-03 | SRC-01 §2, §3 |
 | Flow A: CMP01 → CUST presents cards | Evidence-stated step 5 | SRC-01 §2 |
+| Flow A: CMP02 access note | IF-02 limitation; CON-09 | SRC-01 §1; SRC-25 §1 |
 | Flow B: CUST → REP | Evidence-stated: customer may need to contact the bank or visit a branch | SRC-04 Business problem / opportunity |
 | Flow B: REP → CMP08 steps | Evidence-stated assisted steps 1 to 3 | SRC-01 §2 |
-| Flow B: IF-04 note | IF-04 (assisted step 4) | SRC-01 §2, §3, §4 |
-| Flow B: damaged / lost-stolen notes | CMP-04 current behaviour | SRC-01 §2; SRC-02 RD-11 |
+| Flow B: IF-08 then IF-03 note | IF-08, IF-03 (assisted step 4) | SRC-01 §2, §3, §4; SRC-25 §1, Follow-up confirmations |
+| Flow B: damaged note | CMP-04 current behaviour | SRC-01 §2; SRC-02 RD-11 |
+| Flow B: lost/stolen notes | CMP-04 current behaviour | SRC-01 §2; SRC-25 §2 |
+| Flow B: outcome note | IF-08, IF-03 outcome categories | SRC-25 §4 |
 | Flow B: IF-06 note | IF-06 (assisted step 5) | SRC-01 §2, §3, §4 |
 | Flow B: CMP04 → CMP05 | IF-05 (assisted step 6) | SRC-01 §2, §3 |
+| Flow B: fulfillment note | CMP-05, IF-05 | SRC-01 §6; SRC-25 §2 |
 
 ## Gaps shown
 
 | Gap ID | Where it appears | What is not established |
 |---|---|---|
 | CSG-002 | Flow A, IF-07 note | Identity interaction style and mechanism |
-| CS-01 | Flow B, IF-04 note | Which replacement operations can be consumed outside assisted-servicing tooling |
-| CSG-003 | Flow B, IF-04 note | Tooling system identity and owner |
-| CS-02 | Flow B, lost/stolen branch | Transaction boundary between status change and replacement creation |
+| CS-01 | Flow B, IF-08 then IF-03 note | Servicing context the replacement operations assume; detailed interface enhancement scope |
+| CSG-003 | Flow B, IF-08 then IF-03 note | Application identity and owner |
+| CS-02 | Flow B, lost/stolen branch | Detailed recovery and intermediate-status semantics |
+| CSG-005 | Flow B, lost/stolen branch | Requirements treatment of the partial-failure case |
+| CSG-004 | Flow B, outcome note | Digital-consumer outcome exposure, customer guidance, reconciliation for uncertain technical outcomes |
 | CSG-001 | Flow B, IF-06 note | Which component calls Customer Profile Service |
 | CS-06 | Flow B, IF-06 note | Rules when the customer says the maintained address is unsuitable |
 | CS-04 | Flow B, fulfillment note | Fulfillment status visible to upstream consumers |
 
-CS-03, CS-05 and CSG-004 concern outcome information and control sufficiency that neither current flow exercises digitally. They are shown on the [context diagram](current-state-context-diagram.md) and recorded in the inventories.
+CS-03 and CS-05 concern restriction-information detail and control sufficiency that neither current flow exercises digitally. CS-05 is shown on the [context diagram](current-state-context-diagram.md); both are recorded in the inventories.
 
 ## Notes and current limitations
 
 - No current end-to-end digital self-service replacement journey. [Fact: SRC-01]
-- No debit-card replacement operation is exposed to the channel, and IF-02 does not expose the complete assisted replacement capability. [Fact: SRC-01] [Constraint: CON-06]
+- No debit-card replacement operation is exposed to the channel, and IF-02 does not expose the complete assisted replacement capability. [Fact: SRC-01] [Constraint: CON-06] Access to replacement operations is restricted to approved servicing consumers, and the Experience API is not one. [Constraint: CON-09] [Fact: SRC-25]
 - The digital card-inquiry path is synchronous. [Fact: SRC-01]
 - Identity context propagates to authorized downstream servicing interactions. [Fact: SRC-01]
-- Existing servicing tooling can distinguish a request refused because of a servicing restriction from downstream fulfillment after acceptance. [Fact: SRC-01] Not drawn: the evidence does not describe the messages that carry this distinction.
+- Existing servicing tooling can distinguish a request refused because of a servicing restriction from downstream fulfillment after acceptance. [Fact: SRC-01] Outcome categories are shown as a note, not a message, because the style of IF-08 is not stated.
+- A replacement request inquiry operation exists and is available to the assisted-servicing application. [Fact: SRC-25] Not drawn: the evidence describes no flow step that uses it.
 - No Digital Banking operational dashboard or support procedure exists for digital replacement. [Fact: SRC-01]
 
 ## Sources
 
-SRC-01, SRC-02, SRC-04, as registered in [current-state-assessment.md §2](current-state-assessment.md#2-source-and-evidence-register).
+SRC-01, SRC-02, SRC-04, SRC-25, as registered in [current-state-assessment.md §2](current-state-assessment.md#2-source-and-evidence-register).
 
 ## History
 
 - 2026-12-03: Created.
+- 2026-12-03 (Resume pass): Flow B redrawn through CMP-03 (IF-08 then IF-03) following the Client Delivery Lead path confirmation (SRC-25). Lost/stolen branch extended with the coordinated-operation steps, acceptance guarantee and partial-failure behaviour (Victor Chen, SRC-25). Outcome-category note, CSG-004 and CSG-005 added. Flow A CMP-02 note and fulfillment note extended.
+  - *Superseded (Flow B):* `Note over CMP08,CMP04: IF-04 ? Assisted: initiate an eligible replacement through the existing enterprise servicing integration. Replacement scenario and servicing information move to CMP-04. Style not stated. Reuse outside assisted tooling not established - GAP CS-01. Tooling owner - GAP CSG-003`
+  - *Superseded (Flow B, lost/stolen):* `Note over CMP04: GAP CS-02 - whether status change and replacement creation are one transaction, coordinated operations or separate actions is not established` (cause: SRC-25 §2).
+  - *Superseded:* "CS-03, CS-05 and CSG-004 concern outcome information and control sufficiency that neither current flow exercises digitally." (CSG-004 is now shown in Flow B).

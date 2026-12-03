@@ -9,6 +9,8 @@
 
 This is client-provided evidence, recorded as received. It describes the current state only. It does not define a target solution. The constraints in section 7 are current-state facts and do not decide how the target solution must be structured. The evidence gaps CS-01 to CS-06 are open.
 
+*Updated 2026-12-03:* The Client Delivery Lead has since provided a focused clarification covering CS-01, CS-02 and CS-05 (and the workflow gap CSG-004): [current-state-technical-clarification.md](current-state-technical-clarification.md). It confirms further current-state behaviour for each and states what remains open; the current status of those gaps is stated there. This pack's own text is unchanged. CS-03, CS-04 and CS-06 are not covered by the clarification.
+
 ## 1. Relevant applications, services and components
 
 ### Digital Banking Channel
@@ -150,6 +152,8 @@ It does not establish the internal transaction boundary between card-status chan
 - **Purpose:** Execute established debit-card servicing/replacement.
 - **Interaction:** Existing enterprise servicing integration.
 - **Current limitation:** Replacement exists for assisted servicing. This does not establish that the same operation is currently suitable or available for direct digital-channel invocation.
+
+*Updated 2026-12-03:* The Client Delivery Lead confirms that this integration and the path in the later [technical clarification](current-state-technical-clarification.md#existing-assisted-servicing-integration) are the same: existing assisted-servicing application → Card Servicing API → Debit Card Management Platform. This section describes it generally; the clarification gives the specific path. There is no contradiction. The assisted-servicing application remains unnamed.
 
 ### Debit Card Management Platform → Card Fulfillment Service
 
