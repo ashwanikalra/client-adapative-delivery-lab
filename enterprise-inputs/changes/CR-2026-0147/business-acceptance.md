@@ -66,3 +66,60 @@ The following may continue into later delivery activities while remaining visibl
 - applicable control implications;
 - exact assisted-servicing channels where dependent on later servicing/control input;
 - detailed UX and service refinements already identified for progressive elaboration.
+
+## Conditional acceptance of the SOI-03 requirements refinement
+
+**Decided by:** Maya Shah, accountable business/product owner for CR-2026-0147.
+**Relayed by:** The user of this delivery workspace, in session. The relaying role is not stated.
+**Recorded:** 2026-12-03. The date Maya Shah gave this confirmation was not stated.
+**Relates to:** the targeted User Story and Acceptance Criteria refinement Maya Shah authorized under SOI-03 in [solution-design-clarification.md](solution-design-clarification.md#authorization-for-a-targeted-requirements-refinement). SOI-03 is a delivery workflow key used by the client as given.
+
+**Status at recording:** the conditions below are not yet satisfied. The refinement has not been applied, and no verification by Elena Park has been recorded.
+
+*Updated 2026-12-03:* the refinement was applied on 2026-12-03 as F01-S01-AC16 and AC17. Elena Park's verification is now recorded in [soi-03-refinement-verification.md](soi-03-refinement-verification.md): business-content verification Passed, without a full-package comparison. This note does not determine whether the conditions are satisfied.
+
+*Updated 2026-12-03:* Maya Shah has since confirmed that all three conditions are satisfied. See [Final confirmation of the SOI-03 requirements refinement](#final-confirmation-of-the-soi-03-requirements-refinement). The "Status at recording" line above describes the position when this section was first recorded, and is no longer current.
+
+The statements below are recorded as relayed.
+
+Maya Shah confirms conditional business acceptance of the SOI-03 requirements refinement. A separate full business re-acceptance is not required, provided:
+
+1. The revised User Story and Acceptance Criteria accurately reflect the partial-failure outcomes approved under SOI-03.
+2. No other business behaviour, scope or previously accepted requirement changes.
+3. Elena Park, Business Analyst, verifies the refinement was correctly incorporated and records that verification.
+
+Once these conditions are satisfied, the requirements package retains Accepted for solution assessment status.
+
+If the refinement introduces additional business behaviour or changes an existing requirement's meaning, explicit approval from Maya Shah is required.
+
+This authorization applies only to SOI-03.
+
+*Not stated:* where Elena Park's verification is to be recorded, and who applies the refinement.
+
+## Final confirmation of the SOI-03 requirements refinement
+
+**Decided by:** Maya Shah, accountable business/product owner for CR-2026-0147.
+**Relayed by:** The user of this delivery workspace, in session. The relaying role is not stated.
+**Recorded:** 2026-12-03. The date Maya Shah gave this confirmation was not stated.
+**Responds to:** RD-24 in the [requirements discovery log](../../../delivery/CR-2026-0147/requirements/requirements-discovery-log.md), which asked about condition 2 of the [conditional acceptance](#conditional-acceptance-of-the-soi-03-requirements-refinement) above. RD-24 is a delivery workflow key, used as given.
+
+**Evidence Maya Shah relies on:**
+
+- Elena Park's verification: [soi-03-refinement-verification.md](soi-03-refinement-verification.md) (conditions 1 and 3).
+- The documented Git comparison: [soi-03-package-comparison.md](../../../delivery/CR-2026-0147/requirements-change-verification/soi-03-package-comparison.md) (condition 2). This is a delivery analysis by the main agent, not client evidence in itself. Maya Shah's acceptance of it as sufficient evidence is the client decision recorded here.
+
+*Main agent's note, not stated by Maya Shah:* the comparison was made on 2026-12-03 against the uncommitted SOI-03 refinement. A requirements-elaboration pass afterwards changed only maturity, status, traceability and history text in the requirements artifacts. It did not change any acceptance criterion, story field or feature content.
+
+The statements below are recorded as relayed.
+
+Maya Shah confirms that:
+
+- She accepts the documented Git comparison as sufficient evidence that condition 2 of her conditional acceptance is satisfied.
+- Elena Park's verification confirms that AC16 and AC17 accurately reflect the approved SOI-03 outcomes.
+- The Git comparison established that AC16 and AC17 were the only business-content additions.
+- Other changes were limited to maturity, traceability, status and history.
+- All three conditions of her conditional acceptance are now satisfied.
+- RD-24 is closed.
+- The SOI-03 refinement is accepted.
+- The CR-2026-0147 requirements package retains business acceptance.
+- No further verification or business re-acceptance is required for this specific refinement.
