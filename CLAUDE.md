@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repository is
 
-A hands-on lab for designing and evolving client-specific, AI-assisted SDLC delivery workflows. It holds Markdown delivery artifacts only. There is no application code, build, lint or test tooling.
+A hands-on lab for designing and evolving client-specific, AI-assisted SDLC delivery workflows. It holds Markdown delivery artifacts and one small deterministic consistency checker (`tools/check-consistency.py`, configured by `config/delivery-workflow.yaml`). There is no application code or build.
 
 ## Where information lives
 
@@ -12,6 +12,7 @@ A hands-on lab for designing and evolving client-specific, AI-assisted SDLC deli
   - `templates/`, `standards/` and `guidance/` are reusable across changes. They must not contain anything specific to one change request.
   - `changes/<CR-id>/` holds client-provided information for a single change request.
 - `delivery/<CR-id>/` holds delivery outputs we produce for a change request. Outputs cite their `enterprise-inputs/` sources with relative links, so a reader can tell client evidence from our analysis.
+  - `delivery/<CR-id>/baselines/` holds checker baseline metadata (workflow records, not client artifacts).
 
 ## Information authority
 
@@ -27,3 +28,13 @@ A hands-on lab for designing and evolving client-specific, AI-assisted SDLC deli
 - When available evidence does not support a material decision, surface the ambiguity rather than resolving it through unsupported inference.
 - Do not infer or invent people, names, or role assignments.
 - Read and apply the authoritative client templates, standards and guidance relevant to the work, including their applicability boundaries, rather than relying on summaries of them.
+
+## Cross-artifact consistency
+
+Run `python tools/check-consistency.py check --cr <CR-id> --format json` before progressing to a downstream delivery activity, after material changes to accepted requirements or current-state artifacts, and when the user asks for consistency validation. Then:
+
+1. Read the structured results and report STALE, UNBASELINED and error results with their evidence.
+2. Name the capability in each result's `follow_up` as the recommended next step.
+3. Get the user's authorization before rerunning a capability or running `record-baseline`. Never edit or regenerate artifacts, or record a baseline, just to clear a result. Use `--basis refreshed` only after the capability has refreshed the family.
+
+The checker is deterministic only. A PASS is not evidence of semantic correctness or continued business acceptance, and it does not track `enterprise-inputs/`, so new client evidence still has to be found by the skills.

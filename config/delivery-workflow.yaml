@@ -1,0 +1,117 @@
+# Delivery workflow configuration for tools/check-consistency.py.
+#
+# Describes workflow structure only: artifact families, where they live, how they
+# depend on each other, which deterministic checks apply, and a representative set
+# of workflow-ID formats. It holds no business rules, client standards, readiness
+# criteria, approval authorities, change-specific decisions or client technical facts.
+# Those stay in enterprise-inputs/ and in the skills that apply them.
+#
+# Known limitation: enterprise-inputs/ is not part of the dependency graph. New client
+# evidence is not detected by the checker; the skills remain responsible for it.
+
+schema_version: 1
+
+# Artifacts live at <change_root>/<change-id>/<family.path>/.
+change_root: delivery
+change_id_pattern: '^CR-\d{4}-\d{4}$'
+
+# Baselines are workflow metadata at <change_root>/<change-id>/<baseline_dir>/<family>.json,
+# outside every family folder (the skills' output contracts forbid extra files there).
+baseline_dir: baselines
+
+# The substantive hash ignores bookkeeping text. A heading whose text (after optional
+# numbering such as "11.") matches a section name is skipped up to the next heading of
+# the same or higher level. Lines matching ignore_lines are skipped.
+substantive_hash:
+  ignore_sections: [History]
+  ignore_lines: ['^\*\*Last updated:\*\*']
+
+# Families. Checks available: presence, links, ids, freshness.
+# The file set of a family is its required files plus any existing optional files
+# (names or glob patterns), so freshness covers the whole family.
+#
+# ID patterns below must stay aligned with the skills' format contracts in
+# .claude/skills/<producer>/formats/. They are a representative subset, not every
+# key namespace. An ID family is defined in one file (defined_in) by one line form
+# (definition, where {id} stands for the pattern). References are checked in the
+# defining family and in every family that depends on it, directly or transitively.
+families:
+  requirements:
+    path: requirements
+    producer: requirements-elaboration
+    depends_on: []
+    checks: [presence, links, ids]
+    required:
+      - feature.md
+      - user-stories.md
+      - requirements-discovery-log.md
+      - requirements-readiness-assessment.md
+    optional:
+      - review-findings-tracker.md
+    ids:
+      - name: acceptance-criterion
+        pattern: 'F\d{2}-S\d{2}-AC\d+'
+        defined_in: user-stories.md
+        definition: '^\s*-\s+(?:~~)?\*\*{id}:'
+      - name: business-rule
+        pattern: 'BR-\d{2}'
+        defined_in: feature.md
+        definition: '^\s*-\s+(?:~~)?\*\*{id}\b'
+      - name: discovery-item
+        pattern: 'RD-\d{2}'
+        defined_in: requirements-discovery-log.md
+        definition: '^##\s+{id}:'
+
+  current-state:
+    path: current-state
+    producer: current-state-impact
+    depends_on: [requirements]
+    checks: [presence, links, ids, freshness]
+    required:
+      - current-state-assessment.md
+      - current-state-components.md
+      - current-state-interfaces.md
+      - current-state-context-diagram.md
+      - current-state-flow-diagram.md
+      - current-state-readiness.md
+    optional: []
+    ids:
+      - name: current-state-gap
+        pattern: 'CSG-\d{3}'
+        defined_in: current-state-assessment.md
+        definition: '^\|\s*{id}\s*\|'
+      - name: component
+        pattern: 'CMP-\d{2}'
+        defined_in: current-state-components.md
+        definition: '^###\s+{id}:'
+      - name: interface
+        pattern: 'IF-\d{2}'
+        defined_in: current-state-interfaces.md
+        definition: '^###\s+{id}:'
+
+  target-state:
+    path: solution-design
+    producer: target-state-solution-design
+    depends_on: [requirements, current-state]
+    checks: [presence, links, ids, freshness]
+    required:
+      - solution-design.md
+      - target-context-diagram.md
+      - target-interaction-diagram.md
+      - solution-readiness.md
+      - solution-open-items.md
+    optional:
+      - 'adr-AD-*.md'
+    ids:
+      - name: cross-artifact-implication
+        pattern: 'XA-\d{2}'
+        defined_in: solution-open-items.md
+        definition: '^\|\s*{id}\s*\|'
+      - name: solution-open-item
+        pattern: 'SOI-\d{2}'
+        defined_in: solution-open-items.md
+        definition: '^\|\s*{id}\s*\|'
+      - name: architecture-decision
+        pattern: 'AD-\d{2}'
+        defined_in: solution-design.md
+        definition: '^###\s+{id}\s'

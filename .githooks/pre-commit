@@ -1,0 +1,79 @@
+#!/bin/sh
+# Selective pre-commit hook: runs tools/check-consistency.py when staged changes
+# touch delivery/<CR-id>/requirements/. Every other commit is skipped silently.
+#
+# Checks staged content (--source index). Blocks only on invalid configuration and
+# on deterministic errors in files staged for this commit. STALE, UNBASELINED and
+# errors in unstaged downstream files are warnings. Never modifies artifacts.
+# Fails open (warns, allows the commit) when Python, PyYAML or Git tooling is unavailable.
+#
+# Activate:  git config core.hooksPath .githooks
+# Bypass:    git commit --no-verify     or   SKIP_CONSISTENCY_HOOK=1 git commit ...
+# Disable:   git config --unset core.hooksPath
+# Override the interpreter with CONSISTENCY_HOOK_PYTHON=<command>.
+
+if [ "${SKIP_CONSISTENCY_HOOK:-0}" = "1" ]; then
+    exit 0
+fi
+
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$root" || exit 0
+
+crs=$(git diff --cached --name-only --no-renames --diff-filter=ACMRD |
+      sed -n 's#^delivery/\([^/][^/]*\)/requirements/.*#\1#p' | sort -u)
+if [ -z "$crs" ]; then
+    exit 0
+fi
+
+warn() {
+    echo "pre-commit (consistency): $*" >&2
+}
+
+# Find a working Python 3. The Windows Store 'python3' stub exists but fails, so run each candidate.
+py=""
+if [ -n "${CONSISTENCY_HOOK_PYTHON:-}" ]; then
+    if $CONSISTENCY_HOOK_PYTHON -c 'import sys; sys.exit(sys.version_info[0] != 3)' >/dev/null 2>&1; then
+        py=$CONSISTENCY_HOOK_PYTHON
+    fi
+else
+    for cand in python3 python "py -3"; do
+        if $cand -c 'import sys; sys.exit(sys.version_info[0] != 3)' >/dev/null 2>&1; then
+            py=$cand
+            break
+        fi
+    done
+fi
+if [ -z "$py" ]; then
+    warn "no working Python 3 found; consistency check skipped, commit allowed."
+    exit 0
+fi
+
+args=""
+for cr in $crs; do
+    args="$args --cr $cr"
+done
+
+echo "pre-commit (consistency): staged requirements changes in:" $crs
+# shellcheck disable=SC2086
+$py tools/check-consistency.py check $args --source index --format summary --block-on staged
+rc=$?
+
+case $rc in
+    0)
+        exit 0
+        ;;
+    1)
+        warn "commit blocked: deterministic errors in staged files (marked BLOCK above)."
+        warn "Fix them, or bypass once with: git commit --no-verify"
+        exit 1
+        ;;
+    2)
+        warn "commit blocked: invalid configuration (config/delivery-workflow.yaml)."
+        warn "Fix it, or bypass once with: git commit --no-verify"
+        exit 1
+        ;;
+    *)
+        warn "checker could not run (exit $rc, e.g. PyYAML missing); commit allowed."
+        exit 0
+        ;;
+esac

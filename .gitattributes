@@ -1,0 +1,3 @@
+# Keep LF endings for the Git hook and Python tools so they run under Git Bash and POSIX shells.
+.githooks/* text eol=lf
+*.py text eol=lf

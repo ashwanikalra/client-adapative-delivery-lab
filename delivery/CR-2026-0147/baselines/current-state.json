@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "delivery-workflow-baseline",
+  "change_id": "CR-2026-0147",
+  "family": "current-state",
+  "recorded_at": "2026-12-06T19:51:51Z",
+  "basis": "attested-existing",
+  "statement": "ATTESTATION, not proof of historical synchronization. Records the content present at recording time as an authorized starting point for future change detection. It does not show that the downstream family was produced from, or is consistent with, this upstream content.",
+  "note": "Initial baseline established for pre-existing artifacts during consistency-checker adoption. This records the current artifact state without asserting historical synchronization or semantic correctness.",
+  "user_authorized": true,
+  "recorded_by": "check-consistency 1.0.0 record-baseline",
+  "hash_algorithm": "sha256 of UTF-8 text with CRLF/CR normalized to LF",
+  "substantive_rules": {
+    "ignore_sections": [
+      "History"
+    ],
+    "ignore_lines": [
+      "^\\*\\*Last updated:\\*\\*"
+    ]
+  },
+  "git": {
+    "head": "17c7d2e22da56624e204001a7f2974efec6c06b7",
+    "uncommitted_paths": [],
+    "note": "Context only. Freshness is decided by content hashes."
+  },
+  "artifact": {
+    "path": "delivery/CR-2026-0147/current-state",
+    "files": {
+      "delivery/CR-2026-0147/current-state/current-state-assessment.md": {
+        "full": "86f35f321b98bff7e410c4ebaa007d77261d1300530b38bf778176765b5e0972",
+        "substantive": "c70b771994de839799d3a7894f8ddc017f7e2015cf01cee2dfd74fa8318417ef"
+      },
+      "delivery/CR-2026-0147/current-state/current-state-components.md": {
+        "full": "4e76dfa48527685cacedc7e863c9643f9d70eadc7053dc271dbdd81027a1c163",
+        "substantive": "2eb2fcccdb0c033adc2aa3f364c56e7cf980d471e0f3fea3ba852deeb778d555"
+      },
+      "delivery/CR-2026-0147/current-state/current-state-context-diagram.md": {
+        "full": "bbbb3a3af8d2c42f00cf7d1d57e000a25b16c14be116c74298a64d30083e639a",
+        "substantive": "5723b219bf003b6ef7d56dbb5abbc0bf1bbfdef990c1f63b77319c38e62dabec"
+      },
+      "delivery/CR-2026-0147/current-state/current-state-flow-diagram.md": {
+        "full": "32aacb6250aaa41e12242a49619d5623bfe86688fa4e141cbaebe952935266e2",
+        "substantive": "6d9dc49c02bfed244d0f9bba79d553ccabdfedda51e1bb992fc4b1fe3b5944d6"
+      },
+      "delivery/CR-2026-0147/current-state/current-state-interfaces.md": {
+        "full": "01a70e9dc6750e6b7cc8b6f214ead997d0494190509ebc5b2a0e2edb49a59078",
+        "substantive": "e84754601a2df6b875966bda7e5544e596c43f0e47ccca1764cfa46221ffa4e4"
+      },
+      "delivery/CR-2026-0147/current-state/current-state-readiness.md": {
+        "full": "c1f7d4c01c41518b30e5dad9089f7224c7ddb147caefb3b1219eeb16133d8f56",
+        "substantive": "0391074e70fed11ed0299bfb2d6d1c1a359393a1016ec129c64851b84fd6852b"
+      }
+    }
+  },
+  "upstream": {
+    "requirements": {
+      "path": "delivery/CR-2026-0147/requirements",
+      "files": {
+        "delivery/CR-2026-0147/requirements/feature.md": {
+          "full": "bd7c9407811207f12cd34aa05631ad41e01774cd05480de433a727609945b420",
+          "substantive": "7c5ef806c9d755f14a844de2390061c206413e1eb610dfe00587e47940bec53e"
+        },
+        "delivery/CR-2026-0147/requirements/requirements-discovery-log.md": {
+          "full": "2aff2336988de3be66ba48c7fb8e242b056bbeaed2fe489eaa08d7db55362b19",
+          "substantive": "953028cdf910b42ec760831edad8f475ff4162fdd683d8e9ace09d525d2dc0aa"
+        },
+        "delivery/CR-2026-0147/requirements/requirements-readiness-assessment.md": {
+          "full": "79046076f3da7293fecc7ea307dde848be1d9c669392087886a6e9da2196b67b",
+          "substantive": "474efe7a4b5e3ea8d647f428e3151cc75a4da14addb09c80bd13c8cba27ea058"
+        },
+        "delivery/CR-2026-0147/requirements/review-findings-tracker.md": {
+          "full": "7387f60ad63ef61aa8bafcdba1591b64d41a197027af89bad128b20b7919fa93",
+          "substantive": "19f629d55676ff5c6e868fcb1ca6f80a063254ef184c1402078803a9c09a019a"
+        },
+        "delivery/CR-2026-0147/requirements/user-stories.md": {
+          "full": "53075be24c9c1ddaa84c1f6f7b7c0ce60068f52fafdb79d521d2c552b7867095",
+          "substantive": "c04f8bebc6157ed1f571373586a5ca7607c40fa441203a8f408268fdc33735b7"
+        }
+      }
+    }
+  },
+  "supersedes": null
+}
